@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+      metadata:
+        labels:
+          app: worker
+      spec:
+        containers:
+          - name: worker
+            image: worker-app:latest
+            imagePullPolicy: Never
+            env:
+              - name: MQTT_HOST
+                valueFrom:
+                  configMapKeyRef:
+                    name: app-config
+                    key: MQTT_HOST
+              - name: MQTT_PORT
+                valueFrom:
+                  configMapKeyRef:
+                    name: app-config
+                    key: MQTT_PORT
+              - name: POD_NAME
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+            volumeMounts:
+              - name: worker-log-volume
+                mountPath: /worker
+        volumes:
+          - name: worker-log-volume
+            hostPath:
+              path: /tmp/worker
+              type: DirectoryOrCreate

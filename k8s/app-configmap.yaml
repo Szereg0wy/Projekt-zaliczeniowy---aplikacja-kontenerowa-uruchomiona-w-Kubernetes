@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  MQTT_HOST: local-mqtt
+  MQTT_PORT: "1883"

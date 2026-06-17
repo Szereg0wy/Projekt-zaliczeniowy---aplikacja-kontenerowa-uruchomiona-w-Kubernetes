@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: local-mqtt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: local-mqtt
+  template:
+    metadata:
+      labels:
+        app: local-mqtt
+    spec:
+      containers:
+        - name: localmqtt
+          image: eclipse-mosquitto
+          ports:
+            - containerPort: 1883
